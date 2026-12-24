@@ -1,0 +1,13 @@
+# Copy this file to application-local.yml and fill in your local credentials
+spring:
+  mail:
+    username: your-email@gmail.com
+    password: "your-gmail-app-password"
+
+app:
+  jwt:
+    secret: replace-with-a-strong-secret-key-at-least-64-characters-long-for-hs256
+  google:
+    client-id: your-google-oauth-client-id.apps.googleusercontent.com
+  gemini:
+    api-key: your-google-gemini-api-key

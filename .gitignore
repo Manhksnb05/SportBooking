@@ -1,0 +1,41 @@
+# Local Secrets
+backend/src/main/resources/application-local.yml
+.env
+.env.*
+!.env.example
+
+# Java / Maven / IDE
+backend/target/
+.idea/
+*.iml
+*.log
+.vscode/
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# Flutter / Dart / Mobile builds
+sportbook_mobile/build/
+sportbook_mobile/.dart_tool/
+sportbook_mobile/.idea/
+sportbook_mobile/.flutter-plugins
+sportbook_mobile/.flutter-plugins-dependencies
+sportbook_mobile/android/.gradle/
+sportbook_mobile/android/local.properties
+sportbook_mobile/android/app/debug/
+sportbook_mobile/android/app/profile/
+sportbook_mobile/android/app/release/
+sportbook_mobile/ios/Pods/
+sportbook_mobile/ios/.symlinks/
+sportbook_mobile/ios/Flutter/ephemeral/
+
+# Unrelated / local tooling folders
+bt_03_nguyenducmanh/
+.github/modernize/
+
+# OS
+.DS_Store
+Thumbs.db

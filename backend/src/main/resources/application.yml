@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:classpath:application-local.yml
+  datasource:
+    url: jdbc:sqlserver://localhost:1435;databaseName=SportBookDb;encrypt=true;trustServerCertificate=true;sendTimeAsDatetime=false
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:SportBook@123}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.SQLServerDialect
+        use_nationalized_character_data: true
+        format_sql: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-gmail-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 50MB
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ChangeThisSecretKeyForJwtAuthenticationToBeLongEnoughForHS256Algorithm1234567890}
+    expiration-ms: 10800000
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:your-google-client-id.apps.googleusercontent.com}
+  momo:
+    partner-code: ${MOMO_PARTNER_CODE:MOMOBKUN20180529}
+    access-key: ${MOMO_ACCESS_KEY:klm05TvNBzhg7h7j}
+    secret-key: ${MOMO_SECRET_KEY:at67qH6mk8w5Y1nAyMoYKMWACiEi2bsa}
+    endpoint: https://test-payment.momo.vn/v2/gateway/api/create
+    return-url: http://localhost:5173/payment-return
+    ipn-url: https://example.com/api/payments/ipn
+  gemini:
+    api-key: ${GEMINI_API_KEY:your-gemini-api-key}
+  upload-dir: ./uploads
+  cors:
+    allowed-origins: http://localhost:5173,http://localhost:3000
